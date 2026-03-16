@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <link rel="stylesheet" href="styles/style.css"/>
+  <title>Téléphone.T1</title>
+      <style>
+    .logo {
+                  margin-left: 37%;
+                  margin-right: 5%;
+                  width: 100px;
+                      text-align:center;
+                      font-size: 25px;    
+                      color:LightSalmon;        
+                  }
+                  .logo span {
+             color:Red;    
+                             
+                  }
+          /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a2530 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+ 
+                .user-actions {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .user-actions a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        
+        .user-actions a:hover {
+            color: #3498db;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+           
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4a6fa5 0%, #3a5980 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+           
+            
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        /* Filtres */
+        .filters {
+            background-color: white;
+            padding: 25px 0;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 1.4rem;
+        }
+        
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: #f1f1f1;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        }
+        
+        .price-range {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    .styliser{
+        height: 40%;
+                  width: 91%;
+                  margin-left:23px;
+                  margin-top: 45px; 
+                  right:23px;
+                 margin-bottom: 24px;
+                  border-radius: 15px;
+                 background-color: SteelBlue;
+    }
+   .price-range input {
+            flex-grow: 1;
+            max-width: 200px;
+            taxt-align:ranger;
+        }
+        
+        .price-display {
+            font-weight: bold;
+            color: #4a6fa5;
+            min-width: 100px;
+        }
+        
+        .phones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .phone-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .phone-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .phone-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .phone-image img {
+            max-height: 160px;
+            max-width: 80%;
+            object-fit: contain;
+        }
+        
+        .phone-brand {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba (255, 255, 255, 0.9);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4a6fa5;
+        }
+        
+        .phone-details {
+            padding: 20px;
+        }
+        
+        .phone-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .phone-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .phone-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .spec {
+            background-color: #f0f4f8;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+        
+        .phone-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c3e50;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            font-weight: normal;
+            color: #888;
+        }
+        
+        .buy-btn {
+            background-color: LightSkyBlue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .buy-btn:hover {
+            background-color: #3a5980;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .phones-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .price-range {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .price-range input {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .phones-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 80%;
+            }
+        }
+    #saryh{
+        width:20%;
+        margin-left:38%;
+        margin-right:10%;
+        margin-top: 2px;
+        margin-bottom:5%;
+        height: 100%;
+        border-radius: 15px;
+    }
+    .btn{
+        margin-top: 2px;
+        padding: 8px;
+        margin-left: 8px;
+        border-radius: 20px;
+         border: none;
+        
+    }
+    #href{
+        padding:10px;
+        margin-left: 18px;
+        color: white;
+        border-radius: 10px;
+        margin-top: 50px;
+        text-decoration: none;
+        background-color: black;
+      
+    }
+    .fas{
+        margin-left: 10px;
+    }
+    .filter-btn1{
+        padding: 10px 20px;
+            background-color: #f1f1f1;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s; 
+            margin-left: 10px;
+        margin-top: 10px;
+    }
+                /* Filtres */
+        .filters {
+            background-color: white;
+            padding: 25px 0;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 1.4rem;
+        }
+        
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: #f1f1f1;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+   .btn2{
+        padding: 10px;
+       margin-bottom:15px;
+        margin-left: 190px;
+        border-radius: 20px;
+       background-color: red;
+        border: none;
+      
+   }
+    .iph{
+               
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 10px;
+        
+           
+    }
+    .fas-pe{
+        margin-left: 10px;
+    }
+    </style>
+</head>
+<body>
+  
+   <header>
+        <div class="logo">
+           <h1>Finday<span>Store</span></h1>
+    </div>
+        <div class="container">
+            <h1><i class="fas fa-mobile-alt"></i> Catalogue de Téléphones</h1>
+            <p class="subtitle">♣Découvrez notre sélection de téléphones avec leurs prix</p>
+        </div>
+        </div>
+    </header>
+      
+    <main class="container">
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="apple">Apple</button>
+            <button class="filter-btn" data-filter="samsung">Samsung</button>
+            <button class="filter-btn" data-filter="google">Google</button>
+            <button class="filter-btn" data-filter="oneplus">OnePlus</button>
+            
+        </div>
+        
+           <section class="filters">
+        <div class="container">
+            <h3 class="filter-title">Filtrer par :</h3>
+            <div class="filter-options">
+                <button class="filter-btn active">Tous les prix</button>
+                <button class="filter-btn">Moins de 500000Ar</button>
+                <button class="filter-btn">500000Ar - 1000000Ar</button>
+                <button class="filter-btn">1200000Ar - 2500000Ar</button>
+                <button class="filter-btn">Plus 4000000Ar</button>
+                <button class="filter-btn">Meilleure autonomie</button>
+                <button class="filter-btn">Meilleure photo</button>
+                <button class="filter-btn">Pour gaming</button>
+            </div>
+        </div>
+        
+        <div class="phones-grid" id="phonesContainer">
+        </div>
+    </main>
+    <div class="styliser">
+     <h2>
+         <h3><button class="btn" data-filter="apple">Apple</button></h3>
+         <img  id="saryh"src="aze.png">
+         <h1><i class="fas "></i>Apple iPhone 14 Pro</h1>
+         <div class="fas-pe">Apple iPhone 14 Pro avec écran Super Retina XDR, puce A16 Bionic et système photo avancé.</div> 
+         <h3>
+            <button class="filter-btn1" data-filter="6,1 pouces">6,1 pouces</button>
+            <button class="filter-btn1" data-filter="256 Go">256 Go</button>
+            <button class="filter-btn1" data-filter="iOS 16">iOS 16</button>
+            <button class="filter-btn1" data-filter="Triple camera">Triple camera</button>
+            </h3>
+         <div class="iph">
+             <h4 style="font-size:34px; margin-top:20px; font-family: font-family: 5;">4000000Ar;<h5 style="font-size: 15px;">TTC</h5></h4>
+             </div>
+         <h3><button class="btn2" data-filter="samsung">Acheter</button></h3>
+
+     </div>
+          <div class="styliser">
+     <h2>
+         <h3><button class="btn" data-filter="samsung">Samsung</button></h3>
+         <img  id="saryh"src="S.png">
+        <h1><i class="fas "></i>Samsung S25+</h1>
+           <div class="fas-pe">Samsung Galaxy S23 Ultra avec appareil photo de 200 MP, S Pen intégré et processeur Snapdragon 8 Gen 2.</div>
+         <h3><button class="filter-btn1" data-filter="6.8 pouces">6.8 pouces</button>
+            <button class="filter-btn1" data-filter="512 Go">512 Go</button>
+            <button class="filter-btn1" data-filter="Android 13">Android 13</button>
+            <button class="filter-btn1" data-filter="200 MP">200 MP</button>
+         </h3>
+         <div class="iph">
+             <h4 style="font-size:34px; margin-top:20px; font-family: font-family: 5;">4000000Ar;<h5 style="font-size: 15px;">TTC</h5></h4>
+             </div>
+         <h3><button class="btn2" data-filter="samsung">Acheter</button></h3>
+         </div>
+                <div class="styliser">
+     <h2>
+         <h3><button class="btn" data-filter="google">Google</button></h3>
+         <img  id="saryh"src="G.png">
+        <h1><i class="fas "></i>Google 10pro</h1>
+       <div class="fas-pe"> Google Pixel 7 Pro avec Tensor G2, appareil photo professionnel et Android pur.</div>
+       <h3><button class="filter-btn1" data-filter="6.7 pouces">6.7 pouces</button>
+            <button class="filter-btn1" data-filter="128 Go">128 Go</button>
+            <button class="filter-btn1" data-filter="Triple caméra">Triple caméra</button>
+            <button class="filter-btn1" data-filter="">Android 13</button></h3>
+          <div class="iph">
+             <h4 style="font-size:34px; margin-top:20px; font-family: font-family: 5;">4000000Ar;<h5 style="font-size: 15px;">TTC</h5></h4>
+             </div>
+         <h3><button class="btn2" data-filter="samsung">Acheter</button></h3>
+         
+        </div>
+                             <div class="styliser">
+     <h2>
+         <h3><button class="btn" data-filter="oneplus">OnePlus</button></h3>
+         <img  id="saryh"src="one.jpg">
+        <h1><i class="fas "></i>OnePlus</h1>
+        <div class="fas-pe">OnePlus, Bonnes performances, écran de qualité, appareil photo performant.</div>
+       <h3><button class="filter-btn1" data-filter="6.7 pouces">6.7 pouces</button>
+            <button class="filter-btn1" data-filter="256 Go">256 Go</button>
+            <button class="filter-btn1" data-filter="Android 13">Android 15</button>
+            <button class="filter-btn1" data-filter="100W charge">100W charge</button></h3>
+          <div class="iph">
+             <h4 style="font-size:34px; margin-top:20px; font-family: font-family: 5;">1500000Ar;<h5 style="font-size: 15px;">TTC</h5></h4>
+             </div>
+         <h3><button class="btn2" data-filter="google">Acheter</button></h3>
+        </div>
+    <footer class="container">
+        <p>&copy; 2026 Catalogue de Téléphones. Tous les prix sont affichés en Ariary (Ar).</p>
+    </footer><br><br>
+    <a id="href" href="page1.html">←</a>
+    
+</body>
+</html>

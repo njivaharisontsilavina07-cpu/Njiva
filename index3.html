@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catégories de Téléphones - FindayStore</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+         <style>
+        /* Styles de base */
+        * {
+            margin: 10;
+            padding: 0p;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #edeef0;
+            color: hsl(219, 33%, 92%);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #e2e8ee 0%, #0f12df 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-left: 115px;
+            color:LightSalmon;  
+        }
+        
+      
+      
+      .logo span {
+             color:Red;                  
+                  }
+        
+        .search-bar {
+            flex-grow: 1;
+            max-width: 500px;
+            margin: 0 30px;
+        }
+        
+        .search-bar input {
+            width: 80%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1rem;
+            background-color: #09080ad8;
+            color: white;
+            outline: none;
+        }
+        
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .user-actions a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+            margin-left: 45px;
+        }
+        
+        .user-actions a:hover {
+            color: #3498db;
+        }
+        
+        /* Navigation */
+        .categories-nav {
+            background-color: white;
+            box-shadow: 0 2px 10px #1110100d;
+            padding: 15px 0;
+        }
+        
+        .categories-nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .categories-nav a {
+            color: hsl(251, 71%, 52%);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .categories-nav a:hover,
+        .categories-nav a.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            background: linear-gradient(#4c4c50e6, rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* Filtres */
+        .filters {
+            background-color: white;
+            padding: 25px 0;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 1.4rem;
+        }
+        
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: #f1f1f1;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        /* Catégories Grid */
+        .categories-section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: #3498db;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .category-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .category-image img {
+            width: 150px;
+            height: 200px;
+           
+            transition: transform 0.5s;
+            margin-left: 70px;
+            margin-top: 15px;
+            border-radius:14px;
+        }
+        
+        .category-card:hover .category-image img {
+            transform: scale(1.05);
+        }
+        
+        .category-content {
+            padding: 25px;
+        }
+        
+        .category-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .category-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .category-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .category-link {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .category-link:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Comparaison */
+        .comparison {
+            background-color: white;
+            padding: 80px 0;
+        }
+        
+        .comparison-table {
+            overflow-x: auto;
+            margin-top: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .feature-check {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .feature-x {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        /* Guide d'achat */
+        .buying-guide {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .guide-step {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .guide-step:hover {
+            transform: translateY(-10px);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #3498db;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #3498db;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .search-bar {
+                order: 3;
+                max-width: 100%;
+                margin: 10px 0 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .categories-nav ul {
+                gap: 15px;
+            }
+            
+            .categories-nav a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 15px 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .user-actions {
+                gap: 15px;
+            }
+            
+            .categories-nav ul {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .filter-options {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+ 
+</head>
+<body>
+ 
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>FindayStore</span>
+                </div>
+           </div>  
+            <br>            
+            <div class="search-bar">
+                    <input type="text" placeholder="Rechercher un téléphone, une marque...">
+            </div>
+            <br>
+                <div class="user-actions">
+                    <a href="#"><i class="fas fa-user"></i> Mon compte</a>
+                    <a href="#"><i class="fas fa-heart"></i> Favoris</a>
+                    <a href="#"><i class="fas fa-shopping-cart"></i> Panier</a>
+                </div>
+       </div>
+        
+    </header>
+
+    <nav class="categories-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#" class="active">Toutes catégories</a></li>
+                <li><a href="#smartphones">Smartphones</a></li>
+                <li><a href="#entree-gamme">Entrée de gamme</a></li>
+                <li><a href="#milieu-gamme">Milieu de gamme</a></li>
+                <li><a href="#haut-gamme">Haut de gamme</a></li>
+                <li><a href="#pliable">Pliables</a></li>
+                <li><a href="#gaming">Gaming</a></li>
+                <li><a href="#durable">Durables</a></li>
+            </ul>
+        </div>
+    </nav>
+
+ 
+    <section class="hero">
+        <div class="container">
+            <h1>Catégories de Téléphones</h1>
+            <p>Découvrez notre sélection de téléphones classés par catégorie. Trouvez le modèle parfait pour vos besoins et votre budget.</p>
+        </div>
+    </section>
+
+  
+    <section class="filters">
+        <div class="container">
+            <h3 class="filter-title">Filtrer par :</h3>
+            <div class="filter-options">
+                <button class="filter-btn active">Tous les prix</button>
+                <button class="filter-btn">Moins de 500000Ar</button>
+                <button class="filter-btn">500000Ar - 1000000Ar</button>
+                <button class="filter-btn">1200000Ar - 2500000Ar</button>
+                <button class="filter-btn">Plus de 4000000Ar</button>
+                <button class="filter-btn">Meilleure autonomie</button>
+                <button class="filter-btn">Meilleure photo</button>
+                <button class="filter-btn">Pour gaming</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section" id="smartphones">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Catégories de Téléphones</h2>
+            </div>
+            
+            <div class="categories-grid">
+             
+                <div class="category-card">
+                    <div class="category-badge">Populaire</div>
+                    <div class="category-image">
+                        <img src="12.png" alt="Smartphones Haut de Gamme">
+                    </div>
+                    <div class="category-content">
+                        <h3>Haut de Gamme</h3>
+                        <p>Les téléphones les plus avancés avec les meilleures performances, appareils photo professionnels et design premium.</p>
+                        <div class="category-stats">
+                            <span><i class="fas fa-ariary-sign"></i> 4000000Ar - 7000000Ar</span>
+                            <span><i class="fas fa-mobile"></i> 45 modèles</span>
+                        </div>
+                        <a href="#" class="category-link">Voir les modèles</a>
+                    </div>
+                </div>
+                
+             
+                <div class="category-card">
+                    <div class="category-badge">Économique</div>
+                    <div class="category-image">
+                        <img src="s23.png" alt="Smartphones Milieu de Gamme">
+                    </div>
+                    <div class="category-content">
+                        <h3>Milieu de Gamme</h3>
+                        <p>Un excellent rapport qualité-prix avec de bonnes performances pour un usage quotidien.</p>
+                        <div class="category-stats">
+                            <span><i class="fas fa-ariary-sign"></i> 500000Ar- 1000000Ar</span>
+                            <span><i class="fas fa-mobile"></i> 62 modèles</span>
+                        </div>
+                        <a href="#" class="category-link">Voir les modèles</a>
+                    </div>
+                </div>
+                
+               
+                <div class="category-card">
+                    <div class="category-badge">Nouveauté</div>
+                    <div class="category-image">
+                        <img src="pli.jpg" alt="Smartphones Pliables">
+                    </div>
+                    <div class="category-content">
+                        <h3>Téléphones Pliables</h3>
+                        <p>L'innovation dans votre poche. Écrans flexibles pour une expérience unique.</p>
+                        <div class="category-stats">
+                            <span><i class="fas fa-ariary-sign"></i> 1200000Ar - 2400000Ar</span>
+                            <span><i class="fas fa-mobile"></i> 12 modèles</span>
+                        </div>
+                        <a href="#" class="category-link">Voir les modèles</a>
+                    </div>
+                </div>
+                
+           
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="red.jpg" alt="Smartphones Gaming">
+                    </div>
+                    <div class="category-badge">Meilleur performance</div>
+                    <div class="category-content">
+                        <h3>Pour Gaming</h3>
+                        <p>Optimisés pour les jeux avec écrans à haut rafraîchissement, refroidissement avancé et boutons spécifiques.</p>
+                        <div class="category-stats">
+                            <span><i class="fas fa-ariary-sign"></i> 40000000Ar - 7000000Ar</span>
+                            <span><i class="fas fa-mobile"></i> 28 modèles</span>
+                        </div>
+                        <a href="#" class="category-link">Voir les modèles</a>
+                    </div>
+                </div>
+                
+              
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="poco.jpg" alt="Smartphones Entrée de Gamme">
+                    </div>
+                    <div class="category-badge">Nouveauté</div>
+                    <div class="category-content">
+                        <h3>Entrée de Gamme</h3>
+                        <p>Idéal pour un premier smartphone ou un usage basique. Fiables et abordables.</p>
+                        <div class="category-stats">
+                          <span><i class="fas fa-ariary-sign"></i> 4000000Ar - 7000000Ar</span>
+                            <span><i class="fas fa-mobile"></i> 28 modèles</span>
+                        </div>
+                        <a href="#" class="category-link">Voir les modèles</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="mot.jpg"alt="Smartphones Entrée de Gamme">
+                    </div>
+                    <div class="category-badge">meilleur system</div>
+                    <div class="category-content">
+                        <h3>Durable</h3>
+                        <p>Idéal pour un premier smartphone ou un usage populaire. utilisable pour le quoitudien.</p>
+                        <div class="category-stats">
+                          <span><i class="fas fa-ariary-sign"></i> 2500000Ar - 3000000Ar</span>
+                            <span><i class="fas fa-mobile"></i> 20 modèles</span>
+                        </div>
+                        <a href="#" class="category-link">Voir les modèles</a>
+                    </div>
+                </div>
+                <footer class="container">
+        <p>&copy; 2026 Catalogue de Téléphones. Tous les prix sont affichés en Ariary (Ar).</p>
+    </footer>
+    <a id="href" href="page1.html" style="
+        padding:8px;
+        margin-left: 14px;
+        color: white;
+        border-radius: 10px;
+        
+        text-decoration: none;
+        background-color: black;
+        margin-right:380px";>←</a>
+  </body>
+</html>              
+                

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact- FindayStore - Vente de téléphones & livraison gratuite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+     .logo1 {
+                  margin-left: 30%;
+                  margin-right: 5%;
+                  width: 100px;
+                      text-align:center;
+                      font-size: 25px;    
+                      color:LightSalmon;        
+                  }
+                  .logo1 span {
+             color:Red;    
+                             
+                  }
+              /* Header */
+        header {
+            background: linear-gradient(135deg, #e2e8ee 0%, #0f12df 100%)
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+ 
+                .user-actions {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .user-actions a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        
+        .user-actions a:hover {
+            color: #3498db;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Réinitialisation et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: Pink;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* En-tête */
+        header {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+      
+        
+        
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        /* Section livraison gratuite */
+        .delivery-banner {
+            background-color: Black;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .delivery-banner i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Section principale */
+        main {
+            padding: 30px 0 50px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a73e8;
+        }
+        
+        .page-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .page-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* Grille de contenu */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        /* Carte d'information */
+        .info-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #1a73e8;
+        }
+        
+        .card-title i {
+            font-size: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .info-item i {
+            color: #1a73e8;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+        
+        .info-item h4 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .info-item p {
+            color: #666;
+        }
+        
+        /* Carte de localisation */
+        .map-card {
+            grid-column: span 2;
+        }
+        
+        .map-placeholder {
+            background-color: #e9f0f9;
+            border-radius: 8px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            color: #666;
+        }
+        
+        .map-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #1a73e8;
+        }
+        
+        /* Formulaire */
+        .contact-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #1a73e8, #0d47a1);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to right, #0d47a1, #1a73e8);
+            box-shadow: 0 5px 15px rgba(13, 71, 161, 0.3);
+        }
+        
+        /* Pied de page */
+        footer {
+            background-color: black;
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+           
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #ccc;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: #1a73e8;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-card {
+                grid-column: 1;
+            }
+            
+            .page-title h2 {
+                font-size: 2rem;
+            }
+       #href{
+        padding:10px;
+        margin-left: 18px;
+        color: white;
+        border-radius: 10px;
+        margin-top: 50px;
+        text-decoration: none;
+        background-color: black;
+       
+       }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+         <div class="logo1">
+           <h1>Finday<span>Store</span></h1>
+    </div>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-mobile-alt"></i>
+                <div>
+                    <h1>Contacts</h1>
+                    <p class="tagline">Votre boutique spécialiste en téléphones</p>
+                </div>
+            </div>
+            <div class="contact-header">
+                <p><i class="fas fa-phone"></i> 0385325680</p>
+                <p><i class="fas fa-envelope"></i> contact@findaystore.fr</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Bannière livraison gratuite -->
+    <div class="delivery-banner">
+        <div class="container">
+            <p><i class="fas fa-shipping-fast"></i> <strong>LIVRAISON GRATUITE</strong> pour toutes les commandes de plus de 250000Ar en Madagascar Analakely</p>
+        </div>
+    </div>
+    
+    <!-- Contenu principal -->
+    <main>
+        <div class="container">
+            <div class="page-title">
+                <h2>Contactez-nous</h2>
+                <p>Nous sommes à votre écoute pour toutes vos questions concernant nos produits et services</p>
+            </div>
+            
+            <div class="content-grid">
+                <!-- Informations de contact -->
+                <div class="info-card">
+                    <div class="card-title">
+                        <i class="fas fa-info-circle"></i>
+                        <h3>Informations de contact</h3>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Notre boutique</h4>
+                            <p>12AB Analakely<br>75008 Antananarivo, Madagascar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Téléphone</h4>
+                            <p>0385325680</p>
+                            <p>Lun-Ven: 9h-19h, Sam: 10h-18h</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contact@findaystore.fr</p>
+                            <p>Réponse sous 24h</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <div>
+                            <h4>Livraison gratuite</h4>
+                            <p>Pour toutes commandes > 250000Ar</p>
+                            <p>Délai: 24-48h en Madagascar Antananarivo(Analakely)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulaire de contact -->
+                <div class="contact-form">
+                    <div class="card-title">
+                        <i class="fas fa-paper-plane"></i>
+                        <h3>Envoyez-nous un message</h3>
+                    </div>
+                    
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Adresse email</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone" name="phone" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Sujet</label>
+                            <select id="subject" name="subject" class="form-control" required>
+                                <option value="">Sélectionnez un sujet</option>
+                                <option value="question">Question sur un produit</option>
+                                <option value="order">Suivi de commande</option>
+                                <option value="delivery">Livraison gratuite</option>
+                                <option value="warranty">Garantie & SAV</option>
+                                <option value="other">Autre demande</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Envoyer le message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Localisation -->
+                <div class="info-card map-card">
+                    <div class="card-title">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Localisation de notre boutique</h3>
+                    </div>
+                    
+                    <p>Venez nous rencontrer dans notre boutique située en plein cœur de Paris. Nos conseillers vous attendent pour vous présenter nos derniers modèles de téléphones.</p>
+                    
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <p>Carte interactive de localisation</p>
+                        <p>(Intégration Google Maps possible)</p>
+                    </div>
+                    
+                    <div class="info-item" style="margin-top: 20px;">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horaires d'ouverture</h4>
+                            <p>Lundi - Vendredi: 9h00 - 19h00</p>
+                            <p>Samedi: 10h00 - 18h00</p>
+                            <p>Dimanche: Fermé</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FindayStore</h3>
+                    <p>Votre boutique spécialiste en téléphones depuis 2010. Nous proposons les dernières nouveautés avec un service client exceptionnel.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <a href="#">Accueil</a>
+                    <a href="#">Nos téléphones</a>
+                    <a href="#">Promotions</a>
+                    <a href="#">Accessoires</a>
+                    <a href="#">Services</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Informations</h3>
+                    <a href="#">Livraison gratuite</a>
+                    <a href="#">Conditions de vente</a>
+                    <a href="#">Politique de retour</a>
+                    <a href="#">Mentions légales</a>
+                    <a href="#">Protection des données</a>
+                </div>
+         
+            
+            <div class="copyright">
+                <p>&copy; 2026 Findaystore. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+         </footer><br><br>
+    <a id="href" href="page1.html">←</a>
+</body>
+</html>
